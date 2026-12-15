@@ -29,6 +29,12 @@
         "source": "github",
         "repo": "pedrambuilds/youtube-agent-skill"
       }
+    },
+    "claude-editing-skills": {
+      "source": {
+        "source": "github",
+        "repo": "artemnovitckii/claude-editing-skills"
+      }
     }
   },
   "enabledPlugins": {
@@ -36,6 +42,7 @@
     "unslop@heydamir": true,
     "egm@egm": true,
     "claude-code-setup@claude-plugins-official": true,
-    "youtube-agent@youtube-agent-skill": true
+    "youtube-agent@youtube-agent-skill": true,
+    "editing-skills@claude-editing-skills": true
   }
 }

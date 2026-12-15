@@ -51,3 +51,25 @@ It's a plugin, enabled in `settings.json` as `youtube-agent@youtube-agent-skill`
 YouTube Studio through the Claude in Chrome connector. In the Claude app go to **Customize, then Connectors, then Chrome**,
 and sign in to YouTube in that Chrome. That runs on your own computer: a cloud session can't open your Studio.
 The skills save your voice, channel profile and notes in `~/.claude/youtube/`.
+
+## Reel 4: "Claude can't edit videos" (@eightsenses.media)
+
+The reel shows Eight Senses' own video-editing skills: one raw talking-head clip becomes an edit with a 3D camera, words
+behind the speaker, a carousel of edits, sound effects and music. Those skills are **paid** ("AI Video Editing Bundle",
+4 skills, Gumroad) and aren't on GitHub, so they're not here. Instead, three free MIT-licensed skills that do the same
+job were checked and added:
+
+| Skill | Source | How it's installed | Best for |
+|---|---|---|---|
+| `editing-skills` (11 skills: `/behind-the-person`, `/orbit-reel`, `/trial-reels`, `/explainer`, `/split-screen`, `/ranking-list`, `/storytelling`, `/shape-shift`, `/picture-stack`, `/scene-switch`, `/visual-notes`) | [artemnovitckii/claude-editing-skills](https://github.com/artemnovitckii/claude-editing-skills) | Plugin, enabled in `settings.json` | Ready-made reel layouts: graphics behind you, 3D orbiting cards, split screen |
+| `facecammaxxing` | [aaksa/facecammaxxing](https://github.com/aaksa/facecammaxxing) | Copied to `skills/facecammaxxing/` (demo videos left out) | Closest to the reel: 22 Remotion + GSAP + Three.js effects, with text and 3D props behind your head that track your face |
+| `ghost-editor` | [kurbaitaev/ghost-editor](https://github.com/kurbaitaev/ghost-editor) | Copied to `skills/ghost-editor/` (README GIFs left out) | Full edit: raw take in, finished reel out, best takes, captions, SFX, B-roll, 21 styles |
+
+**Setup on your computer** (they render locally and need ffmpeg and Node, so they won't render in a cloud session):
+- editing-skills: `bash kit/setup.sh` in the plugin folder (add `--cutout` for behind-the-person). Transcription needs your own free `GROQ_API_KEY`, and the clip's audio is sent to Groq.
+- facecammaxxing: `bash .claude/skills/facecammaxxing/scripts/setup.sh` (makes its venv and downloads three open models).
+- ghost-editor: follow `.claude/skills/ghost-editor/docs/INSTALL.md` from step 2 (`scripts/doctor.sh`, then `scripts/library_restore.py` for about 60 MB of free sound effects and music). A Gemini key is optional (B-roll check, frames are sent to Google). Posting through Zernio is optional and always waits for your yes.
+
+**Changes to the copied files:** ghost-editor's skill paths now point at this project folder. Its `scripts/update.sh`
+refuses to run in this copy, because it would otherwise run `git fetch` and `merge` on this repo. To update either copied
+skill, copy it again from GitHub.
