@@ -26,3 +26,28 @@ It's in `skills/comfyui-workflow/`. Running the workflows needs ComfyUI and a ca
 - **Agent Reach CLI:** the skill drives the `agent-reach` command. Install it only from the project's own guide,
   https://github.com/Panniantong/Agent-Reach/blob/main/docs/install.md. The PyPI package named `agent-reach` is NOT this project.
   The CLI runs a headless browser and can copy a site's login from your Chrome, so read its guide first.
+
+## Reel 3: "Claude can run your YouTube channel for you now" (@pedrambuilds)
+
+The reel's skill pack is [pedrambuilds/youtube-agent-skill](https://github.com/pedrambuilds/youtube-agent-skill) (MIT).
+It's a plugin, enabled in `settings.json` as `youtube-agent@youtube-agent-skill`. It has 12 skills:
+
+| Skill | What it does |
+|---|---|
+| `/yt-script` | A whole script in your voice. Reads your retention notes first. |
+| `/yt-hook` | Three 15-second openings |
+| `/yt-title` | Ten titles from 30 formulas, checked and ranked, top three marked for Test & compare |
+| `/yt-thumb` | Three 1280x720 thumbnails made from your video's frames (needs ffmpeg) |
+| `/yt-shorts` | Five vertical Shorts with burned-in captions from one long video (needs ffmpeg) |
+| `/yt-seo` | Description, chapters, tags and hashtags, checked against YouTube's rules |
+| `/yt-reply` | Drafts replies to your Studio comments. Posts only after you say yes. |
+| `/yt-retention` | Finds the second viewers leave each video, works out why, and saves fixes for the next script |
+| `/yt-stats` | Weekly report from Studio |
+| `/yt-ideas` | Ideas from outlier videos in your niche |
+| `/yt-plan` | Your upload week, timed to when your viewers are online |
+| `/yt-human` | Strips AI tells from any draft |
+
+**The Chrome step from the reel:** `/yt-retention`, `/yt-reply`, `/yt-stats`, `/yt-plan` and `/yt-ideas` work inside
+YouTube Studio through the Claude in Chrome connector. In the Claude app go to **Customize, then Connectors, then Chrome**,
+and sign in to YouTube in that Chrome. That runs on your own computer: a cloud session can't open your Studio.
+The skills save your voice, channel profile and notes in `~/.claude/youtube/`.

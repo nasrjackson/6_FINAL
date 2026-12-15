@@ -1,22 +1,41 @@
 {
   "extraKnownMarketplaces": {
     "ponytail": {
-      "source": { "source": "github", "repo": "DietrichGebert/ponytail" }
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
     },
     "heydamir": {
-      "source": { "source": "github", "repo": "heydamir/unslop" }
+      "source": {
+        "source": "github",
+        "repo": "heydamir/unslop"
+      }
     },
     "egm": {
-      "source": { "source": "github", "repo": "google/elephant-goldfish-model" }
+      "source": {
+        "source": "github",
+        "repo": "google/elephant-goldfish-model"
+      }
     },
     "claude-plugins-official": {
-      "source": { "source": "github", "repo": "anthropics/claude-plugins-official" }
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    },
+    "youtube-agent-skill": {
+      "source": {
+        "source": "github",
+        "repo": "pedrambuilds/youtube-agent-skill"
+      }
     }
   },
   "enabledPlugins": {
     "ponytail@ponytail": true,
     "unslop@heydamir": true,
     "egm@egm": true,
-    "claude-code-setup@claude-plugins-official": true
+    "claude-code-setup@claude-plugins-official": true,
+    "youtube-agent@youtube-agent-skill": true
   }
 }
