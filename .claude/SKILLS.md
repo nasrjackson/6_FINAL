@@ -96,3 +96,11 @@ What the reel's on-screen code does, and the installed skill that gives the same
 | `sfx.json` and music | ghost-editor (SFX table, music beds, `scripts/library_restore.py`) |
 
 Full transcripts and screen notes for all five reels: `.claude/reels/transcripts.md`.
+
+## Built here: `reel-to-skills`
+
+Send it videos or reel links and it does the whole loop used on reels 1 to 5: captions from Instagram's public embed
+page, frame sheets every 1.5 s, Whisper transcripts (Arabic, English and more), zoom on small on-screen text, then
+find each tool on GitHub, vet it (`skills/reel-to-skills/reference/vetting.md`), install or build it, and record it
+here. One-time setup on a new machine: `bash .claude/skills/reel-to-skills/scripts/setup.sh` (ffmpeg needed; the
+Whisper model is about 1.6 GB).
