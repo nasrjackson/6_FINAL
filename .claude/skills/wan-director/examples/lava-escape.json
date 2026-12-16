@@ -1,0 +1,30 @@
+{
+  "title": "Lava escape",
+  "orientation": "vertical",
+  "seed": 42,
+  "final": "lava-escape.mp4",
+  "shots": [
+    {
+      "id": "s01",
+      "seconds": 5,
+      "settings": {"time": "Night time", "light_source": "Firelight", "shot_size": "Extreme wide shot", "composition": "Center composition"},
+      "description": "A volcanic valley at night. Rivers of orange lava pour down a black mountainside and spread across the valley floor, sending sparks and thick grey smoke into the air. A single dirt road runs through the middle of the valley toward the camera, with cracked black rock on both sides glowing red at the edges. Small rocks tumble down the slope and splash into the lava.",
+      "camera": "The camera slowly pushes in toward the road"
+    },
+    {
+      "id": "s02",
+      "seconds": 5,
+      "settings": {"light_source": "Firelight", "light_intensity": "Hard lighting", "shot_size": "Close-up shot", "color": "Warm colors"},
+      "description": "A white polar bear grips the steering wheel of an old silver off-road truck, driving fast along a dirt road with lava flowing on both sides. Its thick white fur glows orange on one side from the lava light. The bear leans forward, eyes fixed on the road, as the truck bounces over rocks and ash blows past the open window.",
+      "camera": "Slow push-in on the bear's face"
+    },
+    {
+      "id": "s03",
+      "seconds": 5,
+      "image": "@prev",
+      "settings": {},
+      "description": "The truck swerves left around a fresh lava flow crossing the road, its back wheels kicking up dust and sparks, then straightens and speeds away.",
+      "camera": "The camera pulls back and rises above the truck"
+    }
+  ]
+}

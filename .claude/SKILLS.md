@@ -13,7 +13,10 @@
 ## Reel 2: "Wan 2.2 makes AI video free on your computer" (@reelsuniai)
 
 The reel is about Alibaba's open-source **Wan 2.2** video model, with Claude acting as the film director.
-Its caption names no specific skill. The closest match is
+The full video (and its Arabic copy, reel 5) names no skill: it shows Wan2.2-TI2V-5B on Hugging Face, with Claude
+turning an idea into shots (shot size, light source, light type, camera move). That part is now the custom
+**`wan-director`** skill in `skills/wan-director/`, built from Wan 2.2's own prompt guide: Claude plans the shots, writes
+them in Wan's vocabulary, checks them, and writes a render script for a 24 GB GPU. Also added as a helper:
 [comfyui-workflow-skill](https://github.com/LingyiChen-AI/comfyui-workflow-skill) (MIT), which turns a
 plain-language request into ComfyUI workflows, including Wan 2.2 txt2vid, img2vid and motion transfer.
 It's in `skills/comfyui-workflow/`. Running the workflows needs ComfyUI and a capable local GPU. This cloud container has no GPU, so generate on your own machine.
@@ -73,3 +76,23 @@ job were checked and added:
 **Changes to the copied files:** ghost-editor's skill paths now point at this project folder. Its `scripts/update.sh`
 refuses to run in this copy, because it would otherwise run `git fetch` and `merge` on this repo. To update either copied
 skill, copy it again from GitHub.
+
+
+## Reel 5: Wan 2.2 in Arabic (@uveyd_tech)
+
+The same story as reel 2 (Higgsfield $129 a month vs. Wan 2.2 free on your own computer, with Claude as the director).
+Covered by `wan-director` and `comfyui-workflow`.
+
+## Reel 4, effect by effect
+
+What the reel's on-screen code does, and the installed skill that gives the same result:
+
+| In the reel | Installed equivalent |
+|---|---|
+| `Camera3D(stations=9, parallax, motion_blur)`: a camera that flies between scenes | `/orbit-reel` and `/scene-switch` (editing-skills); facecammaxxing `lean-in`, `slow-push`, `over-the-shoulder` |
+| `Bounce(whole_word, spring=1.3, wobble)`: words that bounce in behind the speaker | facecammaxxing `text-behind`, `kinetic-caption`, `backdrop-word`; `/behind-the-person` |
+| `BlueDifference("Generic","Claude","Editor")`: accent words | facecammaxxing `kinetic-caption` (two typefaces); ghost-editor `kinetic` preset |
+| `Timeline(tracks=3)` and `Carousel(cards=8)`: an edit timeline and a carousel of reels | facecammaxxing `carousel-spin`, `orbit`, `window-cards` |
+| `sfx.json` and music | ghost-editor (SFX table, music beds, `scripts/library_restore.py`) |
+
+Full transcripts and screen notes for all five reels: `.claude/reels/transcripts.md`.
