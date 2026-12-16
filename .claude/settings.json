@@ -183,7 +183,8 @@
       "mcp__youtube-studio__youtube_update_playlist",
       "mcp__youtube-studio__youtube_add_to_playlist",
       "mcp__youtube-studio__youtube_remove_from_playlist",
-      "mcp__youtube-studio__youtube_reporting_create_job"
+      "mcp__youtube-studio__youtube_reporting_create_job",
+      "mcp__final-cut__deliver"
     ]
   }
 }

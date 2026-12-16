@@ -147,6 +147,7 @@ Every repo below was shallow-cloned and checked before it was added:
 | subtle | 0xpratzyy/subtle | MIT (fonts OFL) | Website, docs images and tests left out |
 | rembg-ops, svg-brand-tint-ops | 0xDarkMatter/claude-mods | MIT | Only these two skills, not the plugin with its hooks |
 | youtube-studio | built here | | Orchestrator, plus `setup_mac.sh` (fonts, auto-editor, manim, no sudo) |
+| fcpxml, fcp-rough-cut, fcp-transcript-edit, fcp-qc-and-deliver, fcp-push, fcp-organize-and-undo | DareDev256/fcp-mcp-server v0.41.1 | MIT | Workflow skills renamed with an `fcp-` prefix. The paid generative-fill skill is left out. |
 | adobe-bridge | built here | | Runs ExtendScript in the user's After Effects and Photoshop via AppleScript (no plugins), plus aerender; examples for a title card and thumbnail variants |
 
 ## MCP servers (`.mcp.json`)
@@ -156,11 +157,12 @@ Every repo below was shallow-cloned and checked before it was added:
 | google-trends | `google-trends-for-agent@0.2.69` (gtfa-mcp) | none | Reads Google Trends. Downloads a baseline catalogue from meka.im. |
 | youtube-studio | `youtube-studio-mcp==0.3.1` (pauling-ai) | `YOUTUBE_MCP_CLIENT_SECRET` | Uploads, edits, comments and playlists **ask first**. Deletes are **denied**. |
 | huggingface | `https://huggingface.co/mcp?login` | HF sign-in | free Spaces |
+| final-cut | `fcp-mcp-server==0.41.1` (DareDev256) | none | Reads and writes .fcpxml, and pushes into the running Final Cut Pro (macOS). The `deliver` tool **asks first**. `FCP_MCP_GEN_MAX_USD=0` blocks paid AI generation. |
 
 ## Not auto-installed (and why)
 - **claude-music (ACE-Step):** the plugin name is reserved, so validation fails. Install it with its own `install.sh` on a GPU machine (see youtube-studio/reference/setup.md).
 - **Mirli/soundbox (sfx and songs):** a desktop app with a local MCP. Instructions are in setup.md.
-- **DaVinci Resolve, Premiere and FCP MCPs:** they need the paid app on the user's computer. Instructions are in setup.md.
+- **DaVinci Resolve and Premiere MCPs:** they need the paid app on the user's computer. Instructions are in setup.md.
 - **hassancs91/claude-youtube-editor:** a full workspace. Clone it as its own project.
 - **claude-video-vision:** overlaps reel-to-skills, and its MCP isn't pinned.
 - **Comfy-Org/comfy-mcp:** AGPL, sends PostHog telemetry, and duplicates artokun.

@@ -34,7 +34,10 @@ No GPU: use the `huggingface` MCP. Sign in when it asks, then turn on Spaces at 
   - `/plugin install davinci-resolve-mcp@davinci-resolve-mcp`
   - The free Resolve works only partly.
 - **Premiere Pro:** hetpatel-11/Adobe_Premiere_Pro_MCP (needs its CEP panel).
-- **Final Cut Pro:** DareDev256/fcp-mcp-server (macOS).
+- **Final Cut Pro:** already set up. It is the `final-cut` MCP in `.mcp.json` plus the `fcpxml` and `fcp-*` skills.
+  - The first time Claude pushes a timeline, macOS asks whether Terminal may control Final Cut Pro. Click Allow. If you missed it, go to System Settings > Privacy & Security > Automation.
+  - Getting a cut out of FCP: File > Export XML, then give Claude the .fcpxml file.
+  - auto-editor can also go straight to FCP: `auto-editor clip.mp4 --export final-cut-pro`, then open the .fcpxml in FCP.
 - **After Effects:** Dakkshin/after-effects-mcp (MIT). Clone it, run `npm install && npm run build`, and install its ScriptUI bridge panel in AE. Then add `node <path>/build/index.js` as an MCP server.
 - **Blender:** install it from blender.org. The blender-agent-skills run headless.
 - **Long-form YouTube workspace:** `git clone https://github.com/hassancs91/claude-youtube-editor` as its own project. It covers clean-cut, clean-audio, a Remotion beats pass, an sfx pass, 3 thumbnail bets and brand setup.
