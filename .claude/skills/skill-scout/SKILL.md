@@ -22,6 +22,7 @@ or `$GITHUB_TOKEN`) and far fewer without; the script pauses between searches.
 Also check, by hand, the places new skills appear first: the official plugin marketplace
 (github.com/anthropics/claude-plugins-official), github.com/anthropics/skills, and the READMEs of the most-starred
 "awesome Claude skills" lists found by `--extra "awesome claude skills"`.
+A good curated index to read directly: `zhuyansen/awesome-claude-video-skills` (about 180 video repos, each with a security grade). Treat its grades as hints and still run the vetting checklist.
 
 ## 2. Pick
 

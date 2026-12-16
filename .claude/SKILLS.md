@@ -104,3 +104,73 @@ page, frame sheets every 1.5 s, Whisper transcripts (Arabic, English and more), 
 find each tool on GitHub, vet it (`skills/reel-to-skills/reference/vetting.md`), install or build it, and record it
 here. One-time setup on a new machine: `bash .claude/skills/reel-to-skills/scripts/setup.sh` (ffmpeg needed; the
 Whisper model is about 1.6 GB).
+
+---
+
+# The studio: everything added from the GitHub research (2026-12-16)
+
+The entry point is **`youtube-studio`** (`.claude/skills/youtube-studio/`). It runs the 8 production stages, the 8 production styles, `studio_doctor.sh` (what this machine can run) and `new_video.sh` (a project folder for each video plus `channel/`).
+
+Every repo below was shallow-cloned and checked before it was added:
+- manifests and hooks
+- network hosts in the code
+- exec or obfuscation
+- telemetry or public posting
+- licence
+- `claude plugin validate`
+
+## Plugins (auto-offered from `.claude/settings.json`)
+| Stage | Plugin @ marketplace | Repo | Licence | Notes |
+|---|---|---|---|---|
+| Motion | remotion@remotion | remotion-dev/claude-code-plugin | Remotion licence | 14 skills. Free for individuals and teams of 3 or fewer. |
+| Motion | gsap-skills@gsap-skills | greensock/gsap-skills | MIT | Official GSAP |
+| Motion | hyperframes@hyperframes | heygen-com/hyperframes | Apache-2.0 | About 450 blocks, reverse-any-video, figma. **Telemetry off and `hyperframes feedback` denied** (it posts publicly). |
+| Motion | motion-skills + 10 sub-plugins @motion-skills | iart-ai/* | MIT | Core, youtube intro/outro, kinetic type, data, explainer (isometric, whiteboard), maps, motion design (logo, beat-sync), tiktok, webgl, JS animation, text-message, generative illustration. Skipped: talking-head (paid fal), plus duplicate b-roll, lower-thirds and javascript-animation repos. |
+| Motion | explainer-video@kaomei-explainer-video | doorlessai/explainer-video | MIT | 132 styles (Vox, Kurzgesagt, Fern, 3B1B). Local MCP. |
+| Motion | animation-skills@claude-animation-skills | artemnovitckii/claude-animation-skills | MIT | 16 looks, including kurzgesagt, vox, stick-figure and low-poly |
+| Motion | bang-motion@bang-motion | bangtutorial/bang-motion | MIT | Intros, bumpers, lower thirds, kinetic type |
+| Motion | remocn@remocn | Remocn/remocn | MIT | Remotion components. Remote MCP at remocn.dev, which is blocked in the cloud. |
+| Math | manim-skill@manim-skill | Yusuke710/manim-skill | MIT | 3Blue1Brown style |
+| 3D | blender-agent-skills@blender-agent-skills | EL4CTEO/blender-skills | MIT | 28 skills, headless |
+| AI gen | comfy@comfyui-mcp | artokun/comfyui-mcp | MIT | Wan 2.2, LTX 2.3, Qwen-Image, Z-Image, lip-sync, upscale, LoRA. 3 local hooks. |
+| AI gen | hf-cli@huggingface-skills | huggingface/skills | Apache-2.0 | Plus the `huggingface` MCP: free Spaces, the no-GPU route |
+| Voice | local-tts@danielrosehill | danielrosehill/Local-TTS-Plugin | MIT | Kokoro (CPU) and Chatterbox voice cloning |
+| Edit | ffmpeg-skill@ffmpeg-skill | kajisho5/ffmpeg-skill | MIT | 41 FFmpeg tools, loudness, reframe, Arabic captions |
+| Design | example-skills@anthropic-agent-skills | anthropics/skills | Apache-2.0 | canvas-design, algorithmic-art, theme-factory, frontend-design, gif |
+
+## Vendored skills (`.claude/skills/`)
+| Skill | From | Licence | Change made here |
+|---|---|---|---|
+| yt-audit, yt-chapters, yt-comment, yt-edit, yt-package, yt-viral | Jakeschincariol/youtube-agent-skill (the original pack; pedrambuilds' differs, so both are kept) | MIT | `hooks.json` and `hookscore.py` moved to `yt-viral/hooks/`, and the paths patched |
+| auto-editor, -effects, -export, -transcribe, -transitions | WyattBlue/auto-editor | Unlicense | none. Needs `pip install auto-editor` |
+| claude-shorts | AgriciDaniel/claude-shorts | MIT | Renamed from `shorts`. Root lookup now finds the project copy first. |
+| subtle | 0xpratzyy/subtle | MIT (fonts OFL) | Website, docs images and tests left out |
+| rembg-ops, svg-brand-tint-ops | 0xDarkMatter/claude-mods | MIT | Only these two skills, not the plugin with its hooks |
+| youtube-studio | built here | | orchestrator |
+
+## MCP servers (`.mcp.json`)
+| Name | Package | Key | Safety |
+|---|---|---|---|
+| youtube-research | `@kirbah/mcp-youtube@1.1.17` | `YOUTUBE_API_KEY` | read-only |
+| google-trends | `google-trends-for-agent@0.2.69` (gtfa-mcp) | none | Reads Google Trends. Downloads a baseline catalogue from meka.im. |
+| youtube-studio | `youtube-studio-mcp==0.3.1` (pauling-ai) | `YOUTUBE_MCP_CLIENT_SECRET` | Uploads, edits, comments and playlists **ask first**. Deletes are **denied**. |
+| huggingface | `https://huggingface.co/mcp?login` | HF sign-in | free Spaces |
+
+## Not auto-installed (and why)
+- **claude-music (ACE-Step):** the plugin name is reserved, so validation fails. Install it with its own `install.sh` on a GPU machine (see youtube-studio/reference/setup.md).
+- **Mirli/soundbox (sfx and songs):** a desktop app with a local MCP. Instructions are in setup.md.
+- **DaVinci Resolve, Premiere and FCP MCPs:** they need the paid app on the user's computer. Instructions are in setup.md.
+- **hassancs91/claude-youtube-editor:** a full workspace. Clone it as its own project.
+- **claude-video-vision:** overlaps reel-to-skills, and its MCP isn't pinned.
+- **Comfy-Org/comfy-mcp:** AGPL, sends PostHog telemetry, and duplicates artokun.
+- **ComfyUI-Agent-Kit:** duplicate MCP.
+- **video-shotcraft:** 101 MB and mostly in Chinese.
+- **Rejected:**
+  - mvanhorn/last30days-skill: reads Chrome cookies and Keychain, and has a Stop hook.
+  - PolyForm-noncommercial and AGPL apps.
+  - Unlicensed repos.
+  - "Colour grading software" repos that look like malware bait.
+  - Spam forks of anthropics/skills.
+
+## Keeping current
+`skill-scout` (weekly), plus the index zhuyansen/awesome-claude-video-skills (180 video repos, each with a security grade) as an extra source.

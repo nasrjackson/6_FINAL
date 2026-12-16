@@ -1,0 +1,36 @@
+{
+  "mcpServers": {
+    "youtube-research": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@kirbah/mcp-youtube@1.1.17"
+      ],
+      "env": {
+        "YOUTUBE_API_KEY": "${YOUTUBE_API_KEY:-}"
+      }
+    },
+    "google-trends": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "-p",
+        "google-trends-for-agent@0.2.69",
+        "gtfa-mcp"
+      ]
+    },
+    "youtube-studio": {
+      "command": "uvx",
+      "args": [
+        "youtube-studio-mcp==0.3.1"
+      ],
+      "env": {
+        "YOUTUBE_MCP_CLIENT_SECRET": "${YOUTUBE_MCP_CLIENT_SECRET:-}"
+      }
+    },
+    "huggingface": {
+      "type": "http",
+      "url": "https://huggingface.co/mcp?login"
+    }
+  }
+}

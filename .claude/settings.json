@@ -35,6 +35,96 @@
         "source": "github",
         "repo": "artemnovitckii/claude-editing-skills"
       }
+    },
+    "remotion": {
+      "source": {
+        "source": "github",
+        "repo": "remotion-dev/claude-code-plugin"
+      }
+    },
+    "gsap-skills": {
+      "source": {
+        "source": "github",
+        "repo": "greensock/gsap-skills"
+      }
+    },
+    "hyperframes": {
+      "source": {
+        "source": "github",
+        "repo": "heygen-com/hyperframes"
+      }
+    },
+    "motion-skills": {
+      "source": {
+        "source": "github",
+        "repo": "iart-ai/motion-skills"
+      }
+    },
+    "kaomei-explainer-video": {
+      "source": {
+        "source": "github",
+        "repo": "doorlessai/explainer-video"
+      }
+    },
+    "manim-skill": {
+      "source": {
+        "source": "github",
+        "repo": "Yusuke710/manim-skill"
+      }
+    },
+    "blender-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "EL4CTEO/blender-skills"
+      }
+    },
+    "remocn": {
+      "source": {
+        "source": "github",
+        "repo": "Remocn/remocn"
+      }
+    },
+    "bang-motion": {
+      "source": {
+        "source": "github",
+        "repo": "bangtutorial/bang-motion"
+      }
+    },
+    "claude-animation-skills": {
+      "source": {
+        "source": "github",
+        "repo": "artemnovitckii/claude-animation-skills"
+      }
+    },
+    "comfyui-mcp": {
+      "source": {
+        "source": "github",
+        "repo": "artokun/comfyui-mcp"
+      }
+    },
+    "huggingface-skills": {
+      "source": {
+        "source": "github",
+        "repo": "huggingface/skills"
+      }
+    },
+    "danielrosehill": {
+      "source": {
+        "source": "github",
+        "repo": "danielrosehill/Claude-Code-Plugins"
+      }
+    },
+    "ffmpeg-skill": {
+      "source": {
+        "source": "github",
+        "repo": "kajisho5/ffmpeg-skill"
+      }
+    },
+    "anthropic-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/skills"
+      }
     }
   },
   "enabledPlugins": {
@@ -43,6 +133,57 @@
     "egm@egm": true,
     "claude-code-setup@claude-plugins-official": true,
     "youtube-agent@youtube-agent-skill": true,
-    "editing-skills@claude-editing-skills": true
+    "editing-skills@claude-editing-skills": true,
+    "remotion@remotion": true,
+    "gsap-skills@gsap-skills": true,
+    "hyperframes@hyperframes": true,
+    "motion-skills@motion-skills": true,
+    "youtube-video-skills@motion-skills": true,
+    "kinetic-typography-skills@motion-skills": true,
+    "data-animation-skills@motion-skills": true,
+    "explainer-video-skills@motion-skills": true,
+    "map-animation-skills@motion-skills": true,
+    "motion-design-skills@motion-skills": true,
+    "tiktok-video-skills@motion-skills": true,
+    "webgl-animation-skills@motion-skills": true,
+    "text-message-video-skills@motion-skills": true,
+    "generative-illustration-skills@motion-skills": true,
+    "explainer-video@kaomei-explainer-video": true,
+    "manim-skill@manim-skill": true,
+    "blender-agent-skills@blender-agent-skills": true,
+    "remocn@remocn": true,
+    "bang-motion@bang-motion": true,
+    "animation-skills@claude-animation-skills": true,
+    "comfy@comfyui-mcp": true,
+    "hf-cli@huggingface-skills": true,
+    "local-tts@danielrosehill": true,
+    "ffmpeg-skill@ffmpeg-skill": true,
+    "example-skills@anthropic-agent-skills": true
+  },
+  "env": {
+    "HYPERFRAMES_NO_TELEMETRY": "1",
+    "DO_NOT_TRACK": "1"
+  },
+  "permissions": {
+    "deny": [
+      "Bash(npx hyperframes feedback:*)",
+      "Bash(hyperframes feedback:*)",
+      "Bash(npx -y hyperframes feedback:*)",
+      "mcp__youtube-studio__youtube_delete_video",
+      "mcp__youtube-studio__youtube_delete_comment",
+      "mcp__youtube-studio__youtube_delete_playlist"
+    ],
+    "ask": [
+      "mcp__youtube-studio__youtube_upload_video",
+      "mcp__youtube-studio__youtube_update_video",
+      "mcp__youtube-studio__youtube_set_thumbnail",
+      "mcp__youtube-studio__youtube_post_comment",
+      "mcp__youtube-studio__youtube_reply_to_comment",
+      "mcp__youtube-studio__youtube_create_playlist",
+      "mcp__youtube-studio__youtube_update_playlist",
+      "mcp__youtube-studio__youtube_add_to_playlist",
+      "mcp__youtube-studio__youtube_remove_from_playlist",
+      "mcp__youtube-studio__youtube_reporting_create_job"
+    ]
   }
 }

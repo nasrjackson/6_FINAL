@@ -1,0 +1,15 @@
+{
+  "title": "{{SLUG}}",
+  "orientation": "horizontal",
+  "seed": 42,
+  "final": "renders/{{SLUG}}-wan.mp4",
+  "shots": [
+    {
+      "id": "s01",
+      "seconds": 5,
+      "settings": {"time": "Sunrise time", "shot_size": "Wide shot", "composition": "Center composition"},
+      "description": "Describe what is in frame, what moves, and the mood, in plain concrete sentences.",
+      "camera": "The camera slowly pushes in"
+    }
+  ]
+}

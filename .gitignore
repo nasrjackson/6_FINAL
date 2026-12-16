@@ -2,3 +2,10 @@ __pycache__/
 *.pyc
 .venv/
 node_modules/
+
+# rendered media stays out of git
+videos/**/renders/
+videos/**/*.mp4
+videos/**/*.mov
+videos/**/*.wav
+videos/**/*.mp3
