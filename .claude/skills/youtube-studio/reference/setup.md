@@ -35,6 +35,7 @@ No GPU: use the `huggingface` MCP. Sign in when it asks, then turn on Spaces at 
   - The free Resolve works only partly.
 - **Premiere Pro:** hetpatel-11/Adobe_Premiere_Pro_MCP (needs its CEP panel).
 - **Final Cut Pro:** DareDev256/fcp-mcp-server (macOS).
+- **After Effects:** Dakkshin/after-effects-mcp (MIT). Clone it, run `npm install && npm run build`, and install its ScriptUI bridge panel in AE. Then add `node <path>/build/index.js` as an MCP server.
 - **Blender:** install it from blender.org. The blender-agent-skills run headless.
 - **Long-form YouTube workspace:** `git clone https://github.com/hassancs91/claude-youtube-editor` as its own project. It covers clean-cut, clean-audio, a Remotion beats pass, an sfx pass, 3 thumbnail bets and brand setup.
 

@@ -23,8 +23,16 @@ python3 -c "import faster_whisper" 2>/dev/null && ok faster-whisper "python modu
 echo "== GPU"
 if command -v nvidia-smi >/dev/null 2>&1; then
   nvidia-smi --query-gpu=name,memory.total --format=csv,noheader 2>/dev/null | while read -r l; do ok GPU "$l"; done
+elif [ "$(uname)" = Darwin ]; then
+  system_profiler SPDisplaysDataType 2>/dev/null | awk -F': ' '/Chipset Model|VRAM/{print $2}' | paste - - 2>/dev/null | while read -r l; do miss GPU "$l (not NVIDIA: no CUDA, so Wan/ComfyUI are impractical; Blender uses Metal)"; done
+  [ "$(uname -m)" = arm64 ] && echo "  Apple Silicon: ComfyUI runs on MPS (slow for video); MLX tools work"
 else
   miss GPU "no NVIDIA GPU: use code-rendered styles (C/D/E/G) or the huggingface MCP"
+fi
+if [ -d /Applications ]; then
+  for a in "Adobe Premiere Pro" "Adobe After Effects" "DaVinci Resolve" "Final Cut Pro" "Blender"; do
+    ls -d /Applications/"$a"*  >/dev/null 2>&1 && ok app "$a installed (MCP bridge available, see setup.md)"
+  done
 fi
 host=${COMFYUI_HOST:-127.0.0.1}; port=${COMFYUI_PORT:-8188}
 if command -v curl >/dev/null 2>&1 && curl -s -m 2 "http://$host:$port/system_stats" >/dev/null 2>&1; then
@@ -53,5 +61,6 @@ echo "== Suggestion"
 if command -v nvidia-smi >/dev/null 2>&1; then
   echo "  GPU found: styles A-H all possible; Wan/ComfyUI for faceless AI film."
 else
-  echo "  No GPU: talking head (A), explainer (C), motion graphics (D), manim (E), data (G), Shorts (H)."
+  echo "  No NVIDIA GPU: talking head (A), explainer (C), motion graphics (D), manim (E), 3D (F, Blender), data (G), Shorts (H)."
+  echo "  Faceless AI footage (B): huggingface MCP or a rented GPU."
 fi
