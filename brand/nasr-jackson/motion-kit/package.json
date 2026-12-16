@@ -1,0 +1,21 @@
+{
+  "name": "nasr-jackson-motion-kit",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render",
+    "still": "remotion still"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "@remotion/fonts": "4.0.550",
+    "@remotion/paths": "4.0.550",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "typescript": "5.8.3"
+  }
+}

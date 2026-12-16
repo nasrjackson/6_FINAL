@@ -41,7 +41,7 @@ This creates `videos/<date>-<slug>/` containing:
 - `renders/`
 - `publish.md`
 
-Every stage writes into that folder, so the whole video can be resumed later. The channel-wide voice and brand go in `channel/` (made once with `new_video.sh --channel`).
+Every stage writes into that folder, so the whole video can be resumed later. **The user's channel is nasr jackson:** its brand system is `brand/nasr-jackson/brand.md` (palette, type, motion rules, sound, captions, thumbnails). Its ready-made motion kit is `brand/nasr-jackson/motion-kit/` (Remotion: intro, lower third, location card, chapter card, route wipe, end screen, all with 16:9 and 9:16 versions where needed). Use them before inventing new graphics. The channel-wide voice and brand go in `channel/` (made once with `new_video.sh --channel`).
 
 ## 2. Choose the production style
 

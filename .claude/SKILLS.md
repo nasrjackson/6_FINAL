@@ -147,6 +147,11 @@ Every repo below was shallow-cloned and checked before it was added:
 | subtle | 0xpratzyy/subtle | MIT (fonts OFL) | Website, docs images and tests left out |
 | rembg-ops, svg-brand-tint-ops | 0xDarkMatter/claude-mods | MIT | Only these two skills, not the plugin with its hooks |
 | youtube-studio | built here | | Orchestrator, plus `setup_mac.sh` (fonts, auto-editor, manim, no sudo) |
+
+## Channel brand: nasr jackson
+- `brand/nasr-jackson/brand.md`: the "Departure" palette, Cairo / IBM Plex Sans Arabic / Rubik, the route motif, motion and sound rules.
+- `brand/nasr-jackson/motion-kit/`: Remotion project. `./render_kit.sh` renders mp4 and ProRes 4444 alpha overlays for Final Cut.
+- `brand/nasr-jackson/preview/`: review clip and stills.
 | fcpxml, fcp-rough-cut, fcp-transcript-edit, fcp-qc-and-deliver, fcp-push, fcp-organize-and-undo | DareDev256/fcp-mcp-server v0.41.1 | MIT | Workflow skills renamed with an `fcp-` prefix. The paid generative-fill skill is left out. |
 | adobe-bridge | built here | | Runs ExtendScript in the user's After Effects and Photoshop via AppleScript (no plugins), plus aerender; examples for a title card and thumbnail variants |
 
