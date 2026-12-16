@@ -146,7 +146,8 @@ Every repo below was shallow-cloned and checked before it was added:
 | claude-shorts | AgriciDaniel/claude-shorts | MIT | Renamed from `shorts`. Root lookup now finds the project copy first. |
 | subtle | 0xpratzyy/subtle | MIT (fonts OFL) | Website, docs images and tests left out |
 | rembg-ops, svg-brand-tint-ops | 0xDarkMatter/claude-mods | MIT | Only these two skills, not the plugin with its hooks |
-| youtube-studio | built here | | orchestrator |
+| youtube-studio | built here | | Orchestrator, plus `setup_mac.sh` (fonts, auto-editor, manim, no sudo) |
+| adobe-bridge | built here | | Runs ExtendScript in the user's After Effects and Photoshop via AppleScript (no plugins), plus aerender; examples for a title card and thumbnail variants |
 
 ## MCP servers (`.mcp.json`)
 | Name | Package | Key | Safety |

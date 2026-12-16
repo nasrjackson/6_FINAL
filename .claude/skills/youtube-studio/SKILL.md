@@ -24,6 +24,8 @@ Pick tools that can actually run. For example:
 
 Machine setup, keys and costs are in `reference/setup.md`.
 
+On a Mac, `bash .claude/skills/youtube-studio/scripts/setup_mac.sh` installs the Arabic and Latin display fonts, auto-editor and manim. It needs no sudo.
+
 ## 1. New video project
 
 ```bash
@@ -66,10 +68,10 @@ You can mix styles. A strong default for a new channel is: style A or B for the 
 | 2 | Plan | `yt-plan`, `youtube-long-form` / `youtube-shorts` strategy skills |
 | 3 | Script | `yt-hook` (hook panel), `yt-script`, `yt-human` / `unslop` / `ig-human` to strip AI tone, `storytelling-and-narrative` |
 | 4 | Visual plan | `scripting-and-storyboarding`, `wan-director` (shots.json), `motion-art-direction`, `shot-composition`, `style-sampling` (hyperframes) |
-| 5 | Make the pictures | Per style (step 2): wan-director and comfy for AI footage; explainer-video, animation-skills, hyperframes, remotion, gsap, manim, blender for animation; `comfyui-workflow` for custom ComfyUI graphs; `rembg-ops` and `svg-brand-tint-ops` for assets |
+| 5 | Make the pictures | `adobe-bridge` when the user wants the shot in After Effects; per style (step 2): wan-director and comfy for AI footage; explainer-video, animation-skills, hyperframes, remotion, gsap, manim, blender for animation; `comfyui-workflow` for custom ComfyUI graphs; `rembg-ops` and `svg-brand-tint-ops` for assets |
 | 6 | Sound | `local-tts` (free voiceover and cloning), `ai-voiceover` (ElevenLabs, paid), music (ACE-Step via claude-music, see setup.md), `beat-sync-editing`, `suggest-sfx` from ghost-editor or facecammaxxing sfx |
 | 7 | Edit and finish | `ghost-editor`, `auto-editor*` (silence cut, effects, transitions, export to Premiere, Resolve or FCP), `ffmpeg-skill` (loudness -14 LUFS, reframe, LUTs, exports), `subtle` (39 caption styles) or `remotion-captions`, `yt-edit` (edit decision list), `video-upscale` (comfy) |
-| 8 | Package and publish | `yt-package` / `yt-title` / `yt-thumb` / `thumbnail-design`, `yt-seo`, `yt-chapters`, `youtube-publishing-and-metadata`, youtube-studio MCP upload (always asks first), then `yt-retention` / `yt-stats` and `yt-comment` / `yt-reply` after it is live |
+| 8 | Package and publish | `adobe-bridge` (fill a Photoshop thumbnail template, 3 variants), `yt-package` / `yt-title` / `yt-thumb` / `thumbnail-design`, `yt-seo`, `yt-chapters`, `youtube-publishing-and-metadata`, youtube-studio MCP upload (always asks first), then `yt-retention` / `yt-stats` and `yt-comment` / `yt-reply` after it is live |
 
 After the video is live, run `yt-retention` on the analytics. Feed what it learns into the next brief, under the "lessons" section in `channel/lessons.md`.
 
