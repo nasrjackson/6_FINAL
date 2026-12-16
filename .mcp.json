@@ -22,6 +22,8 @@
     "youtube-studio": {
       "command": "uvx",
       "args": [
+        "--with",
+        "cryptography<47",
         "youtube-studio-mcp==0.3.1"
       ],
       "env": {
@@ -35,6 +37,8 @@
     "final-cut": {
       "command": "uvx",
       "args": [
+        "--with",
+        "cryptography<47",
         "fcp-mcp-server==0.41.1"
       ],
       "env": {

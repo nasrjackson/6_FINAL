@@ -34,6 +34,7 @@ No GPU: use the `huggingface` MCP. Sign in when it asks, then turn on Spaces at 
   - `/plugin install davinci-resolve-mcp@davinci-resolve-mcp`
   - The free Resolve works only partly.
 - **Premiere Pro:** hetpatel-11/Adobe_Premiere_Pro_MCP (needs its CEP panel).
+- **Intel Macs:** `cryptography` 51 has no Intel-Mac wheel, so uv tries to build it and fails (the MCP shows CONNECTION_CLOSED). That is why `.mcp.json` runs the uvx servers with `--with cryptography<47`.
 - **Final Cut Pro:** already set up. It is the `final-cut` MCP in `.mcp.json` plus the `fcpxml` and `fcp-*` skills.
   - The first time Claude pushes a timeline, macOS asks whether Terminal may control Final Cut Pro. Click Allow. If you missed it, go to System Settings > Privacy & Security > Automation.
   - Getting a cut out of FCP: File > Export XML, then give Claude the .fcpxml file.
